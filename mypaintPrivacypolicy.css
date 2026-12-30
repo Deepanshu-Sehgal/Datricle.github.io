@@ -1,23 +1,69 @@
-header{
-    background-color: blue;
-    }
-.site-title{
-    text-align: center;
+* { box-sizing: border-box }
+:root {
+  color-scheme: light dark;
+  --paper: #fffcf8;
+  --ink: #302334;
+  --body: #524a50;
+  --accent: #922e51;
+  --wash: #faece7;
+  --line: #e8dedb;
 }
-.badge-dark{
-    font-size: 2.5rem;
-    margin: 1rem;
+body { margin: auto; width: min(1120px, 92%); background: var(--paper); color: var(--body); font: 1.05rem/1.75 system-ui, sans-serif }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.skip { position: absolute; left: -100vw }
+.skip:focus { left: 1rem; background: var(--paper); padding: 1rem }
+header, footer, .brand, .hero { display: flex; align-items: center; justify-content: space-between; gap: .7rem }
+header, footer { padding: 1.4rem 0; font-size: .94rem }
+header a, footer a, nav a { font-weight: 600; text-decoration: none }
+header a:hover, footer a:hover, nav a:hover { text-decoration: underline }
+.brand { font-size: 1.2rem; color: var(--ink); letter-spacing: -.04em }
+.brand svg { width: 38px }
+.hero { padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--wash); border-radius: 32px }
+.hero div { max-width: 37rem }
+.eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .14em; font-size: .76rem; text-transform: uppercase }
+h1, h2 { color: var(--ink); font-family: Georgia, serif; font-weight: 500; line-height: 1.1; letter-spacing: -.045em; margin: .65rem 0 1rem }
+h1 { font-size: clamp(2.6rem, 6.8vw, 5.4rem) }
+h2 { font-size: clamp(1.9rem, 3.1vw, 2.5rem) }
+.hero p { font-size: clamp(1rem, 1.55vw, 1.2rem); line-height: 1.6; margin: 0 0 1.3rem }
+small { font-size: .86rem }
+.art { width: 32%; flex-shrink: 0 }
+.layout { display: grid; grid-template-columns: 13rem minmax(0, 43rem); gap: 7%; justify-content: center; margin: 4rem auto }
+nav { position: sticky; top: 2rem; align-self: start; font-size: .95rem }
+nav div { margin-bottom: .75rem }
+nav a { display: block; padding: .55rem 0; color: var(--body) }
+nav a:hover, li::marker { color: var(--accent) }
+article { overflow-wrap: anywhere }
+article > p { margin-top: 0 }
+article section { scroll-margin-top: 1rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line) }
+strong { color: var(--ink) }
+code { font-size: .91em }
+ul { padding-left: 1.3rem }
+li { padding-left: .3rem; margin-bottom: 1rem }
+#contact { padding: clamp(1.3rem, 4vw, 2.4rem); background: var(--wash); border: none; border-radius: 24px }
+#contact h2 { margin-top: 0 }
+#contact p:last-child { margin-bottom: 0; font-size: .9rem }
+.email { display: inline-block; color: white; background: #922e51; padding: .6rem 1rem; font-weight: 600; border-radius: 14px; font-size: .95rem }
+footer { border-top: 1px solid var(--line) }
+@media (max-width: 800px) {
+  .layout { display: block; margin: 1.6rem .4rem 2rem }
+  nav { position: static; display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 2rem }
+  nav div { width: 100%; margin: 0 }
+  nav a { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 12px; font-size: .86rem }
+  .hero { border-radius: 22px }
+  body { font-size: 1rem }
 }
-.container{
-    text-align: center;
-    
+@media (max-width: 580px) {
+  .hero { flex-direction: column-reverse; align-items: start }
+  .art { width: 128px; align-self: center }
+  header { padding: 1rem 0 }
 }
-main{
-    background-color: antiquewhite;
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1b171c; --ink: #fff7ee; --body: #e0d6db; --accent: #ffacc4; --wash: #35232d; --line: #51414a }
 }
-.footer{
-    background-color: blue;
-    text-align: center;
-    margin: 1rem;
-    color: white;
+@media print {
+  nav, .art, header, footer { display: none }
+  .layout { display: block; margin: 0 }
+  h2 { break-after: avoid }
 }
